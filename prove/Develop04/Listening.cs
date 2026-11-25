@@ -30,7 +30,9 @@ public class Listening : Base
             Console.ReadLine();
             x++;
         }
-        Console.WriteLine($"You've Listed 4 {x} items");
+        Console.WriteLine($"You've Listed {x} items");
+        Thread.Sleep(2000);
+        x = 0;
 
 
 

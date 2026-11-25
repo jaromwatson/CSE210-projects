@@ -7,9 +7,9 @@ using System.Security.Cryptography.X509Certificates;
 
 public class Base
 {
-    private int _selection;
+    protected static int _selection;
     protected List<string> _activityName = new List<string>();
-    private List<string> _activityDes = new List<string>();
+    protected List<string> _activityDes = new List<string>();
     protected int _time;
     protected Random random = new Random();
     protected DateTime endTime;
@@ -34,18 +34,20 @@ public class Base
 
     public void WelcomeMessage()
     {
+        
+        
         _activityName.Add("Breathing Exersize");
         _activityName.Add("Reflection Exersize");
         _activityName.Add("Listing Exersize");
 
         _activityDes.Add("This activity will help you relax by walking you through a breathing exersize. Clear your mind and focus on your breathing.");
         _activityDes.Add("This activity willhelp you reflect on times in your life when you have shown strenght and resilience. This will help you recognize the power you have and how you can use it in other aspects of your life.");
-        _activityDes.Add("This activity will help you reflect on the food things in your life by having you list as many things as you can in a certain area.");
+        _activityDes.Add("This activity will help you reflect on the good things in your life by having you list as many things as you can in a certain area.");
             
         Console.Clear();
-        Console.WriteLine($"Welcome to the {_activityName[_selection]}");
+        Console.WriteLine($"Welcome to the {_activityName[_selection - 1]}");
         Console.WriteLine();
-        Console.WriteLine($"{_activityDes[_selection]}");
+        Console.WriteLine($"{_activityDes[_selection - 1]}");
         Console.WriteLine();
         Console.Write("How long, in seconds, would you like for your session ");
         _time = int.Parse(Console.ReadLine());
@@ -103,7 +105,7 @@ public class Base
             string y = _animation[i];
             
             Console.Write(y);
-            Thread.Sleep(1000);
+            Thread.Sleep(250);
             Console.Write("\b \b");
 
             i++;
@@ -146,9 +148,9 @@ public class Base
         }
 
         Console.WriteLine("Well Done");
-        Animation(2);
-        Console.WriteLine($"You have completeted {_time} seconds of the {_activityName}.");
-        Animation(3);
+        Animation(4);
+        Console.WriteLine($"You have completeted {_time} seconds of the {_activityName[_selection - 1]}.");
+        Animation(4);
 
 
     }

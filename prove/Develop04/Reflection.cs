@@ -42,16 +42,18 @@ public class Reflection : Base
         Console.WriteLine("Now ponder on each of the following questions as they related to this experience");
         Console.Write("You may begin in: ");
         NumberTimer(5);
+        Console.Clear();
 
         for(int i = 0; i < 2; i++)
         {
-            Console.Clear();
             Console.Write($"{_listOfQuestions[random.Next(_listOfQuestions.Count())]}");
-            Animation(5);
+            Animation(9);
             Console.WriteLine();
             Console.Write($"{_listOfQuestions[random.Next(_listOfQuestions.Count())]}");
-            Animation(5);
+            Animation(9);
+            Console.WriteLine();
         }
+        Console.WriteLine();
 
     }
 
