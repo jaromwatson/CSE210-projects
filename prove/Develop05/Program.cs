@@ -4,6 +4,59 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello Develop05 World!");
+        int option = 0;
+        Manage mange = new Manage();
+
+        do
+        {
+            option = mange.menu();
+
+            if (option == 1)
+            {
+                mange.CraeteNewGoal();
+            }
+
+            if (option == 2)
+            {
+                mange.ListGoals();
+
+            }
+
+            if (option == 3)
+            {
+                mange.SaveGoalList();
+
+            }
+
+            if (option == 4)
+            {
+                mange.LoadGoalist();
+
+            }
+
+            if (option == 5)
+            {
+                mange.RecordGoal();
+
+            }
+
+
+
+
+
+
+        } while (option != 6);
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
